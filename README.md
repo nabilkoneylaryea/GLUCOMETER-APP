@@ -121,4 +121,38 @@ Later product work:
 
 ## Status
 
-This repository is at the beginning of the project. The README is intentionally focused on project context first. Setup and run instructions will be added once the initial application structure is committed.
+This repository is at the beginning of the project. The current scaffold is a local MVP foundation for text/manual meal analysis, result explanations, confidence metadata, feedback logging, and local history.
+
+## Project Notes
+
+- Working context for future agents lives in [`docs/context.md`](docs/context.md).
+- The current MVP plan lives in [`docs/mvp.md`](docs/mvp.md).
+
+## Local Development
+
+The current scaffold is split into a FastAPI backend and a Vite React frontend.
+
+Backend:
+
+```bash
+cd backend
+python -m venv .venv
+.venv/bin/python -m pip install -e '.[dev]'
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Frontend:
+
+```bash
+cd frontend
+pnpm install
+pnpm run dev --host 127.0.0.1 --port 5173
+```
+
+Then open:
+
+```text
+http://127.0.0.1:5173/
+```
+
+The app runs without Nutritionix or Clarifai credentials. External integrations are intentionally optional while the core text/manual analysis loop is being built.

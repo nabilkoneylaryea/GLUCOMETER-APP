@@ -1,0 +1,2 @@
+"""GLUCOMETER-APP backend package."""
+
